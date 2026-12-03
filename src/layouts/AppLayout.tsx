@@ -50,7 +50,7 @@ export function AppLayout({ preview = false }: { preview?: boolean }) {
     : <AuthenticatedNavigation onNavigate={onNavigate} />
 
   return <div className="app-shell">
-    <aside className="desktop-sidebar"><CompactBrand />{navigation()}<div className="sidebar-footer"><span className="status-dot" /> {preview ? 'Local design preview' : 'Workspace online'}</div></aside>
+    <aside className="desktop-sidebar"><CompactBrand />{navigation()}<div className="sidebar-footer"><span className="status-dot" /> {preview ? 'Design preview · no live data' : 'Workspace online'}</div></aside>
     <div className="app-column">
       <header className={dashboard ? 'topbar dashboard-topbar' : 'topbar'}>
         <div className="topbar-start">
@@ -68,7 +68,7 @@ export function AppLayout({ preview = false }: { preview?: boolean }) {
           {preview ? <span className="preview-chip">Design preview</span> : <AccountMenu />}
         </div>
       </header>
-      {preview && !dashboard && currentPath !== '/pos' && currentPath !== '/print-jobs' && currentPath !== '/inventory' && <div className="preview-notice" role="status">Local preview · No business records or account actions are loaded.</div>}
+      {preview && !dashboard && currentPath !== '/pos' && currentPath !== '/print-jobs' && currentPath !== '/inventory' && <div className="preview-notice" role="status">Design preview · No business records or account actions are loaded.</div>}
       <main className="main-content"><Outlet /></main>
     </div>
   </div>

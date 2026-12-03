@@ -6,6 +6,7 @@
 .pos-head-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .pos-head-actions .pos-mobile-cart-trigger { display: none; }
 .pos-preview-banner { padding: 10px 13px; margin-bottom: 13px; border: 1px solid var(--line); border-radius: 8px; background: var(--accent-soft); color: var(--accent-ink); font-size: 14px; font-weight: 600; }
+.pos-preview-banner a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .pos-resumed-draft { padding: 10px 13px; margin-bottom: 13px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--muted); font-size: 14px; }
 .pos-resumed-draft strong { color: var(--ink); }
 .pos-success, .pos-submit-error { display: flex; align-items: center; gap: 10px; padding: 12px 14px; margin-bottom: 13px; border-radius: 9px; font-size: 15px; }
@@ -157,7 +158,7 @@
   .pos-workspace { grid-template-columns: minmax(0, 1.55fr) minmax(330px, 1fr); }
   .pos-toolbar { padding: 12px; }
 }
-@media (max-width: 1100px) {
+@media (max-width: 1320px) {
   .pos-workspace { grid-template-columns: 1fr; }
   .pos-order-panel { position: static; max-height: none; min-height: 0; }
   .pos-order-scroll { max-height: 560px; }

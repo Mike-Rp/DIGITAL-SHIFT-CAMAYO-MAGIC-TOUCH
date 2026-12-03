@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { AuthProvider } from './auth/AuthProvider'
 import { ThemeProvider } from './hooks/ThemeProvider'
 import { AppLayout } from './layouts/AppLayout'
@@ -19,8 +19,10 @@ function AuthenticatedRoutes() {
   return <AuthProvider><Routes>
     <Route path="/login" element={<LoginPage />} />
     <Route path="/unauthorized" element={<UnauthorizedPage />} />
-    <Route element={<ProtectedRoute />}><Route element={<AppLayout />}>
+    <Route element={<ProtectedRoute unauthenticatedTo="/preview/pos" />}><Route element={<AppLayout />}>
       <Route index element={<DashboardPage mode="live" />} />
+    </Route></Route>
+    <Route element={<ProtectedRoute />}><Route element={<AppLayout />}>
       <Route element={<ProtectedRoute area="pos" />}><Route path="pos" element={<PosPage mode="live" />} /></Route>
       <Route element={<ProtectedRoute area="print_jobs" />}><Route path="print-jobs" element={<PrintJobsPage mode="live" />} /></Route>
       <Route element={<ProtectedRoute area="inventory" />}><Route path="inventory" element={<InventoryPage mode="live" />} /></Route>
@@ -44,7 +46,11 @@ function PreviewRoutes() {
   </Route></Routes>
 }
 
+function AppRoutes() {
+  const { pathname } = useLocation()
+  return /^\/preview(?:\/|$)/.test(pathname) ? <PreviewRoutes /> : <AuthenticatedRoutes />
+}
+
 export default function App() {
-  const preview = import.meta.env.DEV && /^\/preview(?:\/|$)/.test(window.location.pathname)
-  return <ThemeProvider><BrowserRouter>{preview ? <PreviewRoutes /> : <AuthenticatedRoutes />}</BrowserRouter></ThemeProvider>
+  return <ThemeProvider><BrowserRouter><AppRoutes /></BrowserRouter></ThemeProvider>
 }

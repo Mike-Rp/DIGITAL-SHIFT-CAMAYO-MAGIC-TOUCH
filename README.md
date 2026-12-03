@@ -8,7 +8,7 @@ DigitalShift foundation and printing-services POS, production queue, and invento
 2. Copy `.env.example` to `.env.local` and set the existing Supabase project's URL and **publishable** key. This workspace already has a local ignored file for the connected project.
 3. Run `pnpm install`, then `pnpm dev`.
 
-For a sign-in-free look at the interface during local development, open `/preview` on the Vite server. This route exists only in development and makes no account or business-record requests. The Dashboard, `/preview/pos`, `/preview/print-jobs`, and `/preview/inventory` use clearly labeled local demonstration data; preview transactions, production actions, and stock edits are disabled. Production routes require Supabase Auth.
+The public home page sends visitors without a session to `/preview/pos`, a sign-in-free, view-only POS design preview. The Dashboard, `/preview/pos`, `/preview/print-jobs`, and `/preview/inventory` use clearly labeled local demonstration data and make no account or business-record requests. Preview transactions, production actions, and stock edits are disabled. Employees can sign in at `/login`; the live `/pos`, `/print-jobs`, and `/inventory` routes still require Supabase Auth. Direct nested routes on Vercel are served through the SPA rewrite in `vercel.json`.
 
 Validation: `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build`.
 
