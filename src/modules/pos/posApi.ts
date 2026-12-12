@@ -40,7 +40,7 @@ export async function quoteCart(items: PosItemInput[], discount: number): Promis
 export async function submitOrder(args: {
   requestId: string; action: 'draft' | 'sale' | 'job'; items: PosItemInput[]
   customer: CustomerInput; payment: PaymentInput; discount: number; expectedTotal: number; draftId?: string
-}) {
+}): Promise<{ id: string; reference: string; status: string; total: number; replayed: boolean }> {
   const params = {
     p_request_id: args.requestId, p_action: args.action, p_items: args.items,
     p_customer: args.customer, p_payment: args.payment, p_discount: args.discount,
