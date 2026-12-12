@@ -115,3 +115,7 @@ The browser needs `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` for li
 ## Deployment notes
 
 Vercel builds the `main` branch as a Vite app. `vercel.json` serves client-side routes through `index.html`. The public preview never substitutes for authenticated live access.
+
+## Repository map
+
+`src/auth` owns sessions and permissions; `src/modules` holds Dashboard, POS, Print Jobs, and Inventory; `src/components` holds shared UI; `supabase/migrations` contains database changes; `tests` contains Node tests; `public` contains brand and font assets.
