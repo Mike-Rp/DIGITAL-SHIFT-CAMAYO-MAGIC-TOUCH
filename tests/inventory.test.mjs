@@ -78,3 +78,8 @@ test('preview list pages after 25 materials', () => {
   assert.equal(result.materials.length, 1)
   assert.equal(result.materials[0].id, '25')
 })
+
+test('recent update sort places newest material first', () => {
+  const result = filterPreviewMaterials(materials, { sort: 'updated' }, 0)
+  assert.deepEqual(result.materials.map(item => item.id), ['roll-5', 'mug', 'paper'])
+})
