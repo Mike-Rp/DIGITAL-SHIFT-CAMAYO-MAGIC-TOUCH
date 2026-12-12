@@ -123,3 +123,7 @@ Vercel builds the `main` branch as a Vite app. `vercel.json` serves client-side 
 ## Technology versions
 
 The client uses React 18, TypeScript 5, Vite 6, Tailwind CSS 4, React Router 6, Radix UI, Lucide React, Recharts, and Supabase JS 2. Exact versions are pinned in `package.json` and `pnpm-lock.yaml`.
+
+## Contributing and security
+
+Read `CONTRIBUTING.md` before changing code and `SECURITY.md` before reporting a vulnerability. Keep business data and credentials out of commits and test fixtures.
