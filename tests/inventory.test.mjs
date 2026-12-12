@@ -51,3 +51,10 @@ test('material search ignores letter case', () => {
   assert.deepEqual(filterPreviewMaterials(materials, { search: 'photo paper' }, 0)
     .materials.map(item => item.id), ['paper'])
 })
+
+test('inactive materials do not count toward tracked stock', () => {
+  const archived = { ...materials[0], id: 'archived', active: false }
+  const result = filterPreviewMaterials([...materials, archived], {}, 0)
+  assert.equal(result.summary.tracked, 3)
+  assert.equal(result.total, 3)
+})
