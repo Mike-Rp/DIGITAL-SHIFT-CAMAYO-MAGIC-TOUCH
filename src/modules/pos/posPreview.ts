@@ -37,6 +37,7 @@ export function areaInSquareFeet(width: number, height: number, unit: 'ft' | 'in
   return Math.round(width * feet * height * feet * 10000) / 10000
 }
 
+/** Quote local demonstration fixtures only; live checkout is recalculated by PostgreSQL. */
 export function previewQuote(items: PosItemInput[], discount = 0): PosQuote {
   const lines = items.map((item): PosQuoteLine => {
     const service = previewCatalog.find(s => s.variants.some(v => v.id === item.variant_id))
