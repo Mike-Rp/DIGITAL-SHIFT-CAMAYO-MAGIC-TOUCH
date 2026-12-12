@@ -97,3 +97,7 @@ This repository contains the React client, versioned Supabase SQL migrations, an
 ## Local prerequisites
 
 Use Node.js 24 and pnpm 11. Keep the checked-in lockfile and run `pnpm install --frozen-lockfile` when reproducing a CI or production build.
+
+## Environment variable reference
+
+The browser needs `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` for live routes. Copy `.env.example` into an ignored `.env.local`. Never put privileged Supabase credentials in a `VITE_` variable.
