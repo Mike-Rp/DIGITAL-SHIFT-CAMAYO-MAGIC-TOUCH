@@ -1,0 +1,18 @@
+name: Feature request
+description: Suggest a change to an existing DigitalShift workflow.
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: Operational need
+      description: Explain the shop task this should support.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Suggested behavior
+    validations:
+      required: true
