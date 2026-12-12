@@ -150,7 +150,7 @@ export async function rejectBankPayment(paymentId: string, reason: string): Prom
   if (error) throw new Error(error.message)
 }
 
-export async function signedPrivateUrl(bucket: 'digitalshift-artwork' | 'digitalshift-payment-proofs', path: string) {
+export async function signedPrivateUrl(bucket: 'digitalshift-artwork' | 'digitalshift-payment-proofs', path: string): Promise<string> {
   const { data, error } = await client().storage.from(bucket).createSignedUrl(path, 60)
   if (error) throw new Error(error.message)
   return data.signedUrl
