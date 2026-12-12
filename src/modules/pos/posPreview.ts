@@ -32,7 +32,7 @@ export const previewCatalog: CatalogService[] = [
     variants: [{ id: 'demo-dtf-standard', service_id: 'demo-dtf', name: 'Standard transfer', rate: 250, rate_unit: 'each', min_area_sq_ft: null, max_area_sq_ft: null, active: true }], finishings: [] },
 ]
 
-export function areaInSquareFeet(width: number, height: number, unit: 'ft' | 'in' | 'cm' | 'm') {
+export function areaInSquareFeet(width: number, height: number, unit: 'ft' | 'in' | 'cm' | 'm'): number {
   const feet = { ft: 1, in: 1 / 12, cm: 1 / 30.48, m: 1 / 0.3048 }[unit]
   return Math.round(width * feet * height * feet * 10000) / 10000
 }
