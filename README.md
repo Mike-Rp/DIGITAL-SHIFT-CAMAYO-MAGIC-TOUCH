@@ -93,3 +93,7 @@ The live Dashboard keeps its existing unavailable state until its authorized que
 ## Repository overview
 
 This repository contains the React client, versioned Supabase SQL migrations, and Node business-rule tests. The public home page is a view-only demonstration; authorized staff use live modules after signing in.
+
+## Local prerequisites
+
+Use Node.js 24 and pnpm 11. Keep the checked-in lockfile and run `pnpm install --frozen-lockfile` when reproducing a CI or production build.
