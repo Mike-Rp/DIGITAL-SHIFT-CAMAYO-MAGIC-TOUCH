@@ -44,3 +44,9 @@ test('week range starts Monday in Asia/Manila', () => {
     from: '2026-10-18T16:00:00.000Z', to: '2026-10-25T16:00:00.000Z',
   })
 })
+
+test('month range follows Manila midnight boundaries', () => {
+  assert.deepEqual(dueRange('month', new Date('2026-10-22T17:00:00Z')), {
+    from: '2026-09-30T16:00:00.000Z', to: '2026-10-31T16:00:00.000Z',
+  })
+})
