@@ -1,0 +1,15 @@
+flowchart TD
+  Visitor[Visitor] --> Preview[View-only POS preview]
+  Employee[Employee] --> Login[Supabase sign-in]
+  Login --> Guard[Active profile and permissions]
+  Guard --> POS[Live POS]
+  Guard --> Jobs[Print Jobs]
+  Guard --> Stock[Inventory]
+  POS --> Quote[Server-side quotation]
+  Quote --> Checkout[Atomic checkout RPC]
+  Checkout --> Order[Order and payment records]
+  Order --> Jobs
+  Jobs --> Reserve[Material reservation]
+  Jobs --> Consume[Actual material usage]
+  Reserve --> Stock
+  Consume --> Stock
