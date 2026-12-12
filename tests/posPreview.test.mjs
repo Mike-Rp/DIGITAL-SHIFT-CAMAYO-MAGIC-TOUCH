@@ -76,3 +76,7 @@ test('mixed cart distinguishes custom production from quick sale', () => {
   assert.equal(quote.total, 253)
   assert.deepEqual(quote.items.map(item => item.requires_print_job), [true, false])
 })
+
+test('fractional item quantities are rejected', () => {
+  assert.throws(() => previewQuote([{ variant_id: 'demo-xerox-a4', quantity: 1.5 }]), /valid quantity/)
+})
