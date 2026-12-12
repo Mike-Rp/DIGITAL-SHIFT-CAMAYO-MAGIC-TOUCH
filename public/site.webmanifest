@@ -1,0 +1,12 @@
+{
+  "name": "DigitalShift | Camayo Magic Touch",
+  "short_name": "DigitalShift",
+  "description": "Printing services workspace for Camayo Magic Touch Computer Services.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#F7F9F8",
+  "theme_color": "#0B5247",
+  "icons": [
+    { "src": "/brand/digitalshift-icon.png", "sizes": "any", "type": "image/png" }
+  ]
+}
