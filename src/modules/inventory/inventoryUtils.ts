@@ -17,7 +17,7 @@ export function stockStatusLabel(status: StockStatus): string {
 export function stockNumber(value: number): string {
   return new Intl.NumberFormat('en-PH', { maximumFractionDigits: 4 }).format(value)
 }
-export function stockDate(value: string) {
+export function stockDate(value: string): string {
   return new Intl.DateTimeFormat('en-PH', { dateStyle: 'medium', timeStyle: 'short',
     timeZone: 'Asia/Manila' }).format(new Date(value))
 }
