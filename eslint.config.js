@@ -14,6 +14,7 @@ export default tseslint.config(
     rules: {
       ...reactHooks.configs.recommended.rules,
       'no-debugger': 'error',
+      eqeqeq: ['error', 'always'],
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
     },
   },
