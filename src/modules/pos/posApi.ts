@@ -135,7 +135,7 @@ export async function loadOrderFollowup(): Promise<{ orders: SavedOrder[]; payme
   return { orders: orders.data as SavedOrder[], payments: payments.data as SavedPayment[], jobs: jobs.data as SavedJob[] }
 }
 
-export async function addOrderPayment(orderId: string, payment: Exclude<PaymentInput, null>) {
+export async function addOrderPayment(orderId: string, payment: Exclude<PaymentInput, null>): Promise<void> {
   const { error } = await client().rpc('add_pos_payment', { p_order_id: orderId, p_payment: payment })
   if (error) throw new Error(error.message)
 }
