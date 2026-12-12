@@ -33,3 +33,8 @@ test('specifications keep variant, dimensions, and customer details', () => {
     dimension_unit: 'ft', specifications: { details: 'Eyelets on corners' } }),
   'Standard · 3 × 5 ft · Eyelets on corners')
 })
+
+test('a job due at the current instant is not overdue', () => {
+  const now = new Date('2026-10-23T04:00:00Z')
+  assert.equal(isOverdue('queued', now.toISOString(), now), false)
+})
