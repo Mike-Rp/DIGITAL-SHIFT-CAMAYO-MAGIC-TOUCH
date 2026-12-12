@@ -181,7 +181,7 @@ export function PrintJobDrawer({ open, jobId, preview, manager, userId, staff, e
               <div><strong>{art.file_name}</strong><span>{art.mime_type} · {Math.round(art.file_size / 1024)} KB · {dateTime(art.uploaded_at)}</span>
                 <span>Approval: {art.approval_status.replaceAll('_', ' ')}</span></div>
               {!preview && <button type="button" className="pj-text-button" disabled={busy} onClick={() => void openArtwork(art.storage_path)}><Download size={16} /> Secure link</button>}
-              {artworkLink?.path === art.storage_path && <a href={artworkLink.url} download={art.file_name} target="_blank" rel="noreferrer">Open signed file (60 seconds)</a>}
+              {artworkLink?.path === art.storage_path && <a href={artworkLink.url} download={art.file_name} target="_blank" rel="noopener noreferrer">Open signed file (60 seconds)</a>}
               {artworkLink?.path === art.storage_path && art.mime_type.startsWith('image/') &&
                 <img className="pj-artwork-preview" src={artworkLink.url} alt={`Preview of ${art.file_name}`} />}
             </div>)}</div> : <p className="pj-muted">{job.artwork_required ? 'Artwork required but not uploaded.' : 'Not required.'}</p>}
