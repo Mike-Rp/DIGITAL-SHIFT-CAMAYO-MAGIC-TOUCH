@@ -1,0 +1,9 @@
+node_modules
+dist
+.pnpm-store
+.tmp
+coverage
+*.tsbuildinfo
+pnpm-lock.yaml
+public/brand
+public/fonts
