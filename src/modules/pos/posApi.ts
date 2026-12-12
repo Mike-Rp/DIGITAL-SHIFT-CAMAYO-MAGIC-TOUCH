@@ -78,7 +78,7 @@ export async function createService(args: {
   category: string; name: string; kind: Service['kind']; variant: string; rate: number
   rateUnit: Variant['rate_unit']; requiresInventory: boolean; requiresPrintJob: boolean
   requiresArtwork: boolean; requiresQualityCheck: boolean
-}) {
+}): Promise<void> {
   const { error } = await client().rpc('create_pos_service_with_rules', {
     p_category: args.category, p_name: args.name, p_kind: args.kind, p_variant: args.variant,
     p_rate: args.rate, p_rate_unit: args.rateUnit, p_requires_inventory: args.requiresInventory,
