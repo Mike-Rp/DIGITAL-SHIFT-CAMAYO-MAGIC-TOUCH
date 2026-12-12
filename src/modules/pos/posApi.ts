@@ -91,7 +91,7 @@ export async function createService(args: {
 export async function configureMaterial(args: {
   variantId: string; name: string; unit: string; openingStock: number; perItem: number
   perSqFt: number; wastePercent: number
-}) {
+}): Promise<void> {
   const { error } = await client().rpc('configure_pos_material', {
     p_variant_id: args.variantId, p_name: args.name, p_unit: args.unit,
     p_opening_stock: args.openingStock, p_per_item: args.perItem,
