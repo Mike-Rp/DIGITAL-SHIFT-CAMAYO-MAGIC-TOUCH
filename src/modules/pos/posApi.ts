@@ -121,7 +121,7 @@ export async function loadDraftItems(orderId: string): Promise<SavedOrderItem[]>
   return data as SavedOrderItem[]
 }
 
-export async function loadOrderFollowup() {
+export async function loadOrderFollowup(): Promise<{ orders: SavedOrder[]; payments: SavedPayment[]; jobs: SavedJob[] }> {
   const db = client()
   const [orders, payments, jobs] = await Promise.all([
     db.from('orders').select('*').order('created_at', { ascending: false }).limit(30),
