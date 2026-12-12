@@ -77,7 +77,7 @@ export async function loadPrintJobOptions(): Promise<{ staff: StaffOption[]; ser
     equipment: equipment.data as Equipment[] }
 }
 
-export async function managePrintJob(jobId: string, action: string, data: Record<string, unknown> = {}) {
+export async function managePrintJob(jobId: string, action: string, data: Record<string, unknown> = {}): Promise<JobDetails> {
   const result = await client().rpc('manage_print_job', {
     p_job_id: jobId, p_action: action, p_data: data as Json,
   })
