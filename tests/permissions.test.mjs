@@ -24,3 +24,9 @@ test('managers retain all areas despite employee overrides', () => {
     assert.equal(canAccess('manager', area, { pos: false }), true)
   }
 })
+
+test('missing role cannot enter operational or management areas', () => {
+  for (const area of ['inventory', 'print_jobs', 'transactions', 'reports', 'equipment']) {
+    assert.equal(canAccess(null, area), false)
+  }
+})
