@@ -2,7 +2,7 @@ import { supabase } from '../../lib/supabase'
 import type { Database } from '../../types/database'
 import type { CatalogService, Category, Customer, CustomerInput, Finishing, MaterialRequirement, PaymentInput, PosItemInput, PosQuote, Service, Variant } from './posTypes'
 
-function client() {
+function client(): NonNullable<typeof supabase> {
   if (!supabase) throw new Error('Supabase is not configured.')
   return supabase
 }
