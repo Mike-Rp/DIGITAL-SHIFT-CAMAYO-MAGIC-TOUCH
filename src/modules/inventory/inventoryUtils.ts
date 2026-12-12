@@ -21,7 +21,7 @@ export function stockDate(value: string): string {
   return new Intl.DateTimeFormat('en-PH', { dateStyle: 'medium', timeStyle: 'short',
     timeZone: 'Asia/Manila' }).format(new Date(value))
 }
-export function filterPreviewMaterials(materials: Material[], filters: InventoryFilters, page: number) {
+export function filterPreviewMaterials(materials: Material[], filters: InventoryFilters, page: number): { total: number; materials: Material[]; summary: { tracked: number; low: number; out: number } } {
   const search = filters.search?.trim().toLowerCase()
   const base = materials.filter(m => (!search || [m.name, m.code, m.specification,
     m.category_name, m.supplier_name].join(' ').toLowerCase().includes(search))
