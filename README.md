@@ -89,3 +89,7 @@ tests/                Node.js business-logic tests
 ```
 
 The live Dashboard keeps its existing unavailable state until its authorized queries are implemented in a separate request. POS preview fixtures are isolated in `src/modules/pos/posPreview.ts` and never write to Supabase. Recharts powers the Dashboard preview's line and bar charts.
+
+## Repository overview
+
+This repository contains the React client, versioned Supabase SQL migrations, and Node business-rule tests. The public home page is a view-only demonstration; authorized staff use live modules after signing in.
