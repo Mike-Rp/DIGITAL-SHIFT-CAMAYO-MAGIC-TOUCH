@@ -119,3 +119,7 @@ Vercel builds the `main` branch as a Vite app. `vercel.json` serves client-side 
 ## Repository map
 
 `src/auth` owns sessions and permissions; `src/modules` holds Dashboard, POS, Print Jobs, and Inventory; `src/components` holds shared UI; `supabase/migrations` contains database changes; `tests` contains Node tests; `public` contains brand and font assets.
+
+## Technology versions
+
+The client uses React 18, TypeScript 5, Vite 6, Tailwind CSS 4, React Router 6, Radix UI, Lucide React, Recharts, and Supabase JS 2. Exact versions are pinned in `package.json` and `pnpm-lock.yaml`.
