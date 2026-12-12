@@ -64,7 +64,7 @@ export async function getPrintJobDetails(jobId: string): Promise<JobDetails> {
   return data as unknown as JobDetails
 }
 
-export async function loadPrintJobOptions() {
+export async function loadPrintJobOptions(): Promise<{ staff: StaffOption[]; services: ServiceOption[]; equipment: Equipment[] }> {
   const db = client()
   const [staff, services, equipment] = await Promise.all([
     db.rpc('list_print_job_staff'), db.rpc('list_print_job_services'),
