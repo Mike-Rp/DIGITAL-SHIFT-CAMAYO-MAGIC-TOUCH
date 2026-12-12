@@ -7,6 +7,7 @@ export const movementNames: Record<string, string> = {
   reprint_consume: 'Reprint consumption', waste: 'Wastage',
   adjustment_in: 'Stock adjustment in', adjustment_out: 'Stock adjustment out',
 }
+/** Classify usable stock from physical on-hand quantity minus active reservations. */
 export function stockStatus(onHand: number, reserved: number, threshold: number): StockStatus {
   const available = onHand - reserved
   return available <= 0 ? 'out' : available <= threshold ? 'low' : 'available'
