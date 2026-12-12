@@ -56,7 +56,7 @@ export function formatDue(value: string | null): string {
 export function summarizeSpecifications(item: {
   variant_name: string; width: number | null; height: number | null;
   dimension_unit: string | null; specifications: unknown
-}) {
+}): string {
   const specs = item.specifications && typeof item.specifications === 'object'
     ? item.specifications as Record<string, unknown> : {}
   return [item.variant_name, item.width && item.height
