@@ -30,3 +30,7 @@ test('invalid dimensions, quantities, and unavailable services cannot be quoted'
   assert.throws(() => previewQuote([{ variant_id: 'demo-xerox-a4', quantity: -1 }]), /valid quantity/)
   assert.throws(() => previewQuote([{ variant_id: 'missing', quantity: 1 }]), /unavailable/)
 })
+
+test('fractional feet retain four-decimal area precision', () => {
+  assert.equal(areaInSquareFeet(1.5, 2.5, 'ft'), 3.75)
+})
