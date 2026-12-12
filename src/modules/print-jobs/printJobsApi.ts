@@ -98,6 +98,6 @@ export async function attachJobArtwork(jobId: string, userId: string, file: File
   return managePrintJob(jobId, 'attach_artwork', { path, file_name: file.name })
 }
 
-export async function artworkSignedUrl(path: string) {
+export async function artworkSignedUrl(path: string): Promise<string> {
   return signedPrivateUrl('digitalshift-artwork', path)
 }
