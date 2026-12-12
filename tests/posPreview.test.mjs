@@ -34,3 +34,7 @@ test('invalid dimensions, quantities, and unavailable services cannot be quoted'
 test('fractional feet retain four-decimal area precision', () => {
   assert.equal(areaInSquareFeet(1.5, 2.5, 'ft'), 3.75)
 })
+
+test('metric dimensions convert to one square foot', () => {
+  assert.equal(areaInSquareFeet(0.3048, 0.3048, 'm'), 1)
+})
