@@ -11,7 +11,7 @@ export function stockStatus(onHand: number, reserved: number, threshold: number)
   const available = onHand - reserved
   return available <= 0 ? 'out' : available <= threshold ? 'low' : 'available'
 }
-export function stockStatusLabel(status: StockStatus) {
+export function stockStatusLabel(status: StockStatus): string {
   return status === 'out' ? 'Out of Stock' : status === 'low' ? 'Low Stock' : 'Available'
 }
 export function stockNumber(value: number) {
