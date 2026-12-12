@@ -50,3 +50,8 @@ test('month range follows Manila midnight boundaries', () => {
     from: '2026-09-30T16:00:00.000Z', to: '2026-10-31T16:00:00.000Z',
   })
 })
+
+test('specification summary omits absent dimensions and details', () => {
+  assert.equal(summarizeSpecifications({ variant_name: 'A4', width: null, height: null,
+    dimension_unit: null, specifications: {} }), 'A4')
+})
