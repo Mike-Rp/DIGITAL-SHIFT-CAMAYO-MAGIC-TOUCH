@@ -145,7 +145,7 @@ export async function verifyBankPayment(paymentId: string): Promise<void> {
   if (error) throw new Error(error.message)
 }
 
-export async function rejectBankPayment(paymentId: string, reason: string) {
+export async function rejectBankPayment(paymentId: string, reason: string): Promise<void> {
   const { error } = await client().rpc('reject_pos_bank_payment', { p_payment_id: paymentId, p_reason: reason })
   if (error) throw new Error(error.message)
 }
