@@ -38,3 +38,7 @@ test('stock status filter and sort use current available quantity', () => {
   assert.deepEqual(filterPreviewMaterials(materials, { status: 'out' }, 0)
     .materials.map(x => x.id), ['mug'])
 })
+
+test('over-reserved stock is out rather than available', () => {
+  assert.equal(stockStatus(2, 3, 1), 'out')
+})
