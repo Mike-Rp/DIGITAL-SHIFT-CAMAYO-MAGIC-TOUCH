@@ -42,3 +42,7 @@ test('stock status filter and sort use current available quantity', () => {
 test('over-reserved stock is out rather than available', () => {
   assert.equal(stockStatus(2, 3, 1), 'out')
 })
+
+test('positive stock stays available when reorder threshold is zero', () => {
+  assert.equal(stockStatus(1, 0, 0), 'available')
+})
