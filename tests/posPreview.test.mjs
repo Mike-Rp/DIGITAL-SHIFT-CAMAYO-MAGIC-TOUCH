@@ -45,3 +45,9 @@ test('empty preview cart has no lines or charges', () => {
   assert.equal(quote.subtotal, 0)
   assert.equal(quote.total, 0)
 })
+
+test('photocopy quantity multiplies the catalog rate', () => {
+  const quote = previewQuote([{ variant_id: 'demo-xerox-a4', quantity: 3 }])
+  assert.equal(quote.items[0].unit_amount, 3)
+  assert.equal(quote.items[0].line_total, 9)
+})
