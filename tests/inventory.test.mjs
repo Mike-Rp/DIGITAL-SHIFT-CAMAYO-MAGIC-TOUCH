@@ -69,3 +69,12 @@ test('supplier filter returns only matching materials', () => {
   const result = filterPreviewMaterials(materials, { supplier_id: 'abc' }, 0)
   assert.deepEqual(result.materials.map(item => item.id), ['roll-5'])
 })
+
+test('preview list pages after 25 materials', () => {
+  const many = Array.from({ length: 26 }, (_, index) =>
+    ({ ...materials[2], id: String(index), name: 'Paper ' + String(index).padStart(2, '0') }))
+  const result = filterPreviewMaterials(many, {}, 1)
+  assert.equal(result.total, 26)
+  assert.equal(result.materials.length, 1)
+  assert.equal(result.materials[0].id, '25')
+})
