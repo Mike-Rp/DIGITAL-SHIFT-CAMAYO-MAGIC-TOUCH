@@ -69,3 +69,10 @@ test('preview total cannot fall below zero after a discount', () => {
   assert.equal(quote.subtotal, 3)
   assert.equal(quote.total, 0)
 })
+
+test('mixed cart distinguishes custom production from quick sale', () => {
+  const quote = previewQuote([{ variant_id: 'demo-dtf-standard', quantity: 1 },
+    { variant_id: 'demo-xerox-a4', quantity: 1 }])
+  assert.equal(quote.total, 253)
+  assert.deepEqual(quote.items.map(item => item.requires_print_job), [true, false])
+})
