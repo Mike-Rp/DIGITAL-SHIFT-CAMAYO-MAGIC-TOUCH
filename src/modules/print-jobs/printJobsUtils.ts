@@ -9,7 +9,7 @@ export const statusLabel: Record<ProductionStatus, string> = {
   needs_revision: 'Needs Revision', cancelled: 'Cancelled', completed: 'Completed',
 }
 
-export function isOverdue(status: ProductionStatus, due: string | null, now = new Date()) {
+export function isOverdue(status: ProductionStatus, due: string | null, now = new Date()): boolean {
   return !!due && !['released', 'completed', 'cancelled'].includes(status)
     && new Date(due).getTime() < now.getTime()
 }
