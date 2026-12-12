@@ -58,3 +58,9 @@ test('inactive materials do not count toward tracked stock', () => {
   assert.equal(result.summary.tracked, 3)
   assert.equal(result.total, 3)
 })
+
+test('inactive filter finds archived materials', () => {
+  const archived = { ...materials[0], id: 'archived', active: false }
+  const result = filterPreviewMaterials([...materials, archived], { active: 'inactive' }, 0)
+  assert.deepEqual(result.materials.map(item => item.id), ['archived'])
+})
