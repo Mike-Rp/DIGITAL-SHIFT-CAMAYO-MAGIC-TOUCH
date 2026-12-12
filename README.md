@@ -111,3 +111,7 @@ The browser needs `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` for li
 | `pnpm lint` | Run ESLint |
 | `pnpm test` | Run Node tests |
 | `pnpm build` | Produce a checked production bundle |
+
+## Deployment notes
+
+Vercel builds the `main` branch as a Vite app. `vercel.json` serves client-side routes through `index.html`. The public preview never substitutes for authenticated live access.
