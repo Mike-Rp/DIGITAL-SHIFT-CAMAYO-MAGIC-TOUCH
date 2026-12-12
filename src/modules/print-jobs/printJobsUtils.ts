@@ -9,6 +9,7 @@ export const statusLabel: Record<ProductionStatus, string> = {
   needs_revision: 'Needs Revision', cancelled: 'Cancelled', completed: 'Completed',
 }
 
+/** Compute lateness without turning released, completed, or cancelled jobs overdue. */
 export function isOverdue(status: ProductionStatus, due: string | null, now = new Date()): boolean {
   return !!due && !['released', 'completed', 'cancelled'].includes(status)
     && new Date(due).getTime() < now.getTime()
