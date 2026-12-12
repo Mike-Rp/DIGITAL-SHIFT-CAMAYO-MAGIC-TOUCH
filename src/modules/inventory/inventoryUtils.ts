@@ -14,7 +14,7 @@ export function stockStatus(onHand: number, reserved: number, threshold: number)
 export function stockStatusLabel(status: StockStatus): string {
   return status === 'out' ? 'Out of Stock' : status === 'low' ? 'Low Stock' : 'Available'
 }
-export function stockNumber(value: number) {
+export function stockNumber(value: number): string {
   return new Intl.NumberFormat('en-PH', { maximumFractionDigits: 4 }).format(value)
 }
 export function stockDate(value: string) {
