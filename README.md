@@ -101,3 +101,13 @@ Use Node.js 24 and pnpm 11. Keep the checked-in lockfile and run `pnpm install -
 ## Environment variable reference
 
 The browser needs `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` for live routes. Copy `.env.example` into an ignored `.env.local`. Never put privileged Supabase credentials in a `VITE_` variable.
+
+## Command reference
+
+| Command | Purpose |
+| --- | --- |
+| `pnpm dev` | Start the local Vite server |
+| `pnpm typecheck` | Check TypeScript types |
+| `pnpm lint` | Run ESLint |
+| `pnpm test` | Run Node tests |
+| `pnpm build` | Produce a checked production bundle |
