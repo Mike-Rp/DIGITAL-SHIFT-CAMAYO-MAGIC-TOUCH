@@ -140,7 +140,7 @@ export async function addOrderPayment(orderId: string, payment: Exclude<PaymentI
   if (error) throw new Error(error.message)
 }
 
-export async function verifyBankPayment(paymentId: string) {
+export async function verifyBankPayment(paymentId: string): Promise<void> {
   const { error } = await client().rpc('verify_pos_bank_payment', { p_payment_id: paymentId })
   if (error) throw new Error(error.message)
 }
