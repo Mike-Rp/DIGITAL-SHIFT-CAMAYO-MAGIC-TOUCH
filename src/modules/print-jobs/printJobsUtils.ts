@@ -47,7 +47,7 @@ export function dueRange(period: string, now = new Date(), customFrom = '', cust
   return null
 }
 
-export function formatDue(value: string | null) {
+export function formatDue(value: string | null): string {
   return value ? new Intl.DateTimeFormat('en-PH', {
     timeZone: 'Asia/Manila', dateStyle: 'medium', timeStyle: 'short',
   }).format(new Date(value)) : 'No deadline'
