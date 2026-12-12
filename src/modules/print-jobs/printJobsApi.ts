@@ -93,7 +93,7 @@ export async function configureEquipment(input: { id?: string; name: string
   if (error) throw new Error(error.message)
 }
 
-export async function attachJobArtwork(jobId: string, userId: string, file: File) {
+export async function attachJobArtwork(jobId: string, userId: string, file: File): Promise<JobDetails> {
   const path = await uploadPrivateFile('digitalshift-artwork', userId, file)
   return managePrintJob(jobId, 'attach_artwork', { path, file_name: file.name })
 }
