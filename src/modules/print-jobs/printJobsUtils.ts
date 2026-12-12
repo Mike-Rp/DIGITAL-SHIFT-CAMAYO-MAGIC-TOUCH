@@ -25,7 +25,7 @@ function manilaMidnight(year: number, month: number, day: number): Date {
   return new Date(Date.UTC(year, month - 1, day) - manilaOffset)
 }
 
-export function dueRange(period: string, now = new Date(), customFrom = '', customTo = '') {
+export function dueRange(period: string, now = new Date(), customFrom = '', customTo = ''): { from: string; to: string } | null {
   const { year, month, day } = partsInManila(now)
   const today = manilaMidnight(year, month, day)
   const oneDay = 86_400_000
