@@ -62,7 +62,7 @@ export async function searchCustomers(term: string): Promise<Customer[]> {
   return data as Customer[]
 }
 
-export async function uploadPrivateFile(bucket: 'digitalshift-artwork' | 'digitalshift-payment-proofs', userId: string, file: File) {
+export async function uploadPrivateFile(bucket: 'digitalshift-artwork' | 'digitalshift-payment-proofs', userId: string, file: File): Promise<string> {
   if (bucket === 'digitalshift-artwork' && (file.size < 1 || file.size > 25 * 1024 * 1024
     || !['image/png', 'image/jpeg', 'image/webp', 'application/pdf'].includes(file.type))) {
     throw new Error('Artwork must be a PNG, JPEG, WebP, or PDF up to 25 MB.')
