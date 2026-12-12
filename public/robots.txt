@@ -1,0 +1,8 @@
+User-agent: *
+Disallow: /api
+Disallow: /pos
+Disallow: /print-jobs
+Disallow: /inventory
+Disallow: /transactions
+Disallow: /login
+Sitemap: https://digital-shift-camayo-magic-touch.vercel.app/sitemap.xml
