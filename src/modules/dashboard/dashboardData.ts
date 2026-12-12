@@ -44,7 +44,7 @@ export const queueLabels: Record<QueueStatus, string> = {
   ready_for_pickup: 'Ready for Pickup',
 }
 
-export function formatPeso(value: number, compact = false) {
+export function formatPeso(value: number, compact = false): string {
   return new Intl.NumberFormat('en-PH', {
     style: 'currency', currency: 'PHP', maximumFractionDigits: 0,
     notation: compact ? 'compact' : 'standard',
