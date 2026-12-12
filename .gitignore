@@ -10,3 +10,7 @@ dist/
 Thumbs.db
 coverage/
 *.log
+.vercel/
+*.pem
+*.p12
+*.pfx
