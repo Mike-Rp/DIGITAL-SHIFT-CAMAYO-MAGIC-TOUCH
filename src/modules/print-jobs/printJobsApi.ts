@@ -45,7 +45,7 @@ export type JobFilters = {
   overdue?: boolean; sort?: string
 }
 
-function client() {
+function client(): NonNullable<typeof supabase> {
   if (!supabase) throw new Error('Supabase is not configured.')
   return supabase
 }
