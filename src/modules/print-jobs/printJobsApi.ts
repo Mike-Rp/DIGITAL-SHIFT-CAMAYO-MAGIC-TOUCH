@@ -86,7 +86,7 @@ export async function managePrintJob(jobId: string, action: string, data: Record
 }
 
 export async function configureEquipment(input: { id?: string; name: string
-  status: Equipment['status']; notes: string }) {
+  status: Equipment['status']; notes: string }): Promise<void> {
   const { error } = await client().rpc('configure_print_equipment', {
     p_id: (input.id ?? null) as string, p_name: input.name, p_status: input.status, p_notes: input.notes,
   })
