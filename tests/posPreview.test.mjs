@@ -38,3 +38,10 @@ test('fractional feet retain four-decimal area precision', () => {
 test('metric dimensions convert to one square foot', () => {
   assert.equal(areaInSquareFeet(0.3048, 0.3048, 'm'), 1)
 })
+
+test('empty preview cart has no lines or charges', () => {
+  const quote = previewQuote([])
+  assert.deepEqual(quote.items, [])
+  assert.equal(quote.subtotal, 0)
+  assert.equal(quote.total, 0)
+})
