@@ -102,7 +102,7 @@ export async function configureMaterial(args: {
 
 export async function addCatalogOption(args: {
   serviceId: string; name: string; optionType: 'variant' | 'finishing'; rate: number; rateUnit: Variant['rate_unit']
-}) {
+}): Promise<void> {
   const { error } = await client().rpc('add_pos_catalog_option', {
     p_service_id: args.serviceId, p_name: args.name, p_option_type: args.optionType,
     p_rate: args.rate, p_rate_unit: args.rateUnit,
