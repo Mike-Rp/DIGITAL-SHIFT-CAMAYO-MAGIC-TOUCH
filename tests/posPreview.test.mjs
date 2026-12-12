@@ -63,3 +63,9 @@ test('finishing is included in the area-based line amount', () => {
     width: 1, height: 1, dimension_unit: 'ft', finishing_id: 'demo-tarpaulin-eyelets' }])
   assert.equal(quote.items[0].unit_amount, 77)
 })
+
+test('preview total cannot fall below zero after a discount', () => {
+  const quote = previewQuote([{ variant_id: 'demo-xerox-a4', quantity: 1 }], 50)
+  assert.equal(quote.subtotal, 3)
+  assert.equal(quote.total, 0)
+})
