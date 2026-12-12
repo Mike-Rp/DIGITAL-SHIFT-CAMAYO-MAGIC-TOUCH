@@ -38,3 +38,9 @@ test('a job due at the current instant is not overdue', () => {
   const now = new Date('2026-10-23T04:00:00Z')
   assert.equal(isOverdue('queued', now.toISOString(), now), false)
 })
+
+test('week range starts Monday in Asia/Manila', () => {
+  assert.deepEqual(dueRange('week', new Date('2026-10-22T17:00:00Z')), {
+    from: '2026-10-18T16:00:00.000Z', to: '2026-10-25T16:00:00.000Z',
+  })
+})
