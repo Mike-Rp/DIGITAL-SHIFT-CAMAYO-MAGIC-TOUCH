@@ -57,3 +57,9 @@ test('photo size uses its own variant rate', () => {
   assert.equal(quote.total, 70)
   assert.equal(quote.items[0].variant_name, '5 × 7 in')
 })
+
+test('finishing is included in the area-based line amount', () => {
+  const quote = previewQuote([{ variant_id: 'demo-tarpaulin-standard', quantity: 1,
+    width: 1, height: 1, dimension_unit: 'ft', finishing_id: 'demo-tarpaulin-eyelets' }])
+  assert.equal(quote.items[0].unit_amount, 77)
+})
