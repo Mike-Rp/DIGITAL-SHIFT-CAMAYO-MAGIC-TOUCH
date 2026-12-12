@@ -51,3 +51,9 @@ test('photocopy quantity multiplies the catalog rate', () => {
   assert.equal(quote.items[0].unit_amount, 3)
   assert.equal(quote.items[0].line_total, 9)
 })
+
+test('photo size uses its own variant rate', () => {
+  const quote = previewQuote([{ variant_id: 'demo-photo-5x7', quantity: 2 }])
+  assert.equal(quote.total, 70)
+  assert.equal(quote.items[0].variant_name, '5 × 7 in')
+})
