@@ -30,3 +30,10 @@ test('missing role cannot enter operational or management areas', () => {
     assert.equal(canAccess(null, area), false)
   }
 })
+
+test('employee module denials are independent', () => {
+  const overrides = { print_jobs: false, inventory: false }
+  assert.equal(canAccess('employee', 'print_jobs', overrides), false)
+  assert.equal(canAccess('employee', 'inventory', overrides), false)
+  assert.equal(canAccess('employee', 'pos', overrides), true)
+})
