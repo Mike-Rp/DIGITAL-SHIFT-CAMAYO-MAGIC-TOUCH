@@ -64,3 +64,8 @@ test('inactive filter finds archived materials', () => {
   const result = filterPreviewMaterials([...materials, archived], { active: 'inactive' }, 0)
   assert.deepEqual(result.materials.map(item => item.id), ['archived'])
 })
+
+test('supplier filter returns only matching materials', () => {
+  const result = filterPreviewMaterials(materials, { supplier_id: 'abc' }, 0)
+  assert.deepEqual(result.materials.map(item => item.id), ['roll-5'])
+})
