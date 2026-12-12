@@ -21,7 +21,7 @@ function partsInManila(now: Date): { year: number; month: number; day: number } 
   const value = (type: string) => Number(parts.find(part => part.type === type)?.value)
   return { year: value('year'), month: value('month'), day: value('day') }
 }
-function manilaMidnight(year: number, month: number, day: number) {
+function manilaMidnight(year: number, month: number, day: number): Date {
   return new Date(Date.UTC(year, month - 1, day) - manilaOffset)
 }
 
