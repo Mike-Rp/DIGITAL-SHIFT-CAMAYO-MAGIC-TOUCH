@@ -46,3 +46,8 @@ test('over-reserved stock is out rather than available', () => {
 test('positive stock stays available when reorder threshold is zero', () => {
   assert.equal(stockStatus(1, 0, 0), 'available')
 })
+
+test('material search ignores letter case', () => {
+  assert.deepEqual(filterPreviewMaterials(materials, { search: 'photo paper' }, 0)
+    .materials.map(item => item.id), ['paper'])
+})
